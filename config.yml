@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config-db
+data:
+  MYSQL_ROOT_PASSWORD: paruparu
+  MYSQL_DATABASE: sqldata
+
+  url: https://www.sonarsource.com/products/sonarqube/downloads/
+  github_url: https://github.com/gandru123/k8s-deployment

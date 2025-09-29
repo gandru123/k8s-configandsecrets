@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-pod
+spec:
+  containers:
+    - name: my-config-co
+      image: mysql:8.0
+      ports:
+        - containerPort: 3306
+      envFrom:
+        - configMapRef:
+            name: config-db
+        - secretRef:
+            name: secret-db
+      volumeMounts:
+        - name: mydb-values
+          mountPath: /var/lib/mysql
+  volumes:
+    - name: mydb-values
+      emptyDir: {}
